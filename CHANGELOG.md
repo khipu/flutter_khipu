@@ -1,3 +1,23 @@
+# 1.7.5
+
+Android moves to `khipu-client-android 2.30.0`, the first version of Khipu's client published on
+Maven Central.
+
+**Your app no longer needs Khipu's Maven repository.** `google()` and `mavenCentral()`, which
+`flutter create` already declares, are enough. If you added
+`https://dev.khipu.com/nexus/content/repositories/khenshin` to your Gradle repositories only for
+this plugin, you can remove it. Earlier versions of this plugin still need it, because the version
+of Khipu's client they pin is only published there.
+
+Nothing else in Khipu's client changed. Its classes are byte-identical to 2.28.7's except for the
+version string, and so are those of its two Khipu dependencies, `protocol 1.0.60` and
+`khenshin-java-securemessage 4.0.0.32`. The latter is now published as
+`com.khipu.khenshin:khenshin-java-securemessage` instead of
+`com.browser2app:khenshin-java-securemessage`. Apart from that new name, the example app resolves
+the same dependencies, at the same versions, as with 1.7.4. The plugin's API does not change.
+
+The iOS pin does not move: `KhipuClientIOS 2.17.1`.
+
 # 1.7.4
 
 Android moves to `khipu-client-android 2.28.7`. It decodes the QR code of a bank authorization with
