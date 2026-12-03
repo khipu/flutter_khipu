@@ -136,31 +136,23 @@ Play Data Safety (or its App Store equivalent), the prompt appearing inside your
 
 #### Repository
 
-Add the Khipu repository to `android/build.gradle.kts`, which is what `flutter create` generates:
+There is nothing to add. Khipu's Android client, `com.khipu:khipu-client-android`, comes from
+Maven Central, and `flutter create` already declares it in `android/build.gradle.kts` (or
+`android/build.gradle` in the Groovy DSL):
 
 ```kotlin
 allprojects {
     repositories {
         google()
         mavenCentral()
-        maven { url = uri("https://dev.khipu.com/nexus/content/repositories/khenshin") }
     }
 }
 ```
 
-If your project still uses the Groovy DSL, the file is `android/build.gradle` instead:
-
-```groovy
-allprojects {
-    repositories {
-        google()
-        mavenCentral()
-        maven { url = 'https://dev.khipu.com/nexus/content/repositories/khenshin' }
-    }
-}
-```
-
-Note that the `google()` and `mavenCentral()` repos are usually already added.
+Until 3.0.2 (and 1.7.4 on the 1.7.x line), this plugin pinned a version of Khipu's client that was
+only published in Khipu's own repository, `https://dev.khipu.com/nexus/content/repositories/khenshin`,
+so apps had to declare it too. From 3.0.3 on, this plugin no longer needs it: if you added it only
+for this plugin, you can remove it.
 
 #### Jetifier
 

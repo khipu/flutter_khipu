@@ -44,8 +44,12 @@ android {
         // telemetría, que era lo único que traía ACCESS_NETWORK_STATE al manifest.
         // 2.28.7 trae en el AAR las reglas de R8 que antes había que copiar de la doc: sin
         // ellas, una app release minificada compilaba bien pero el pago fallaba apenas empezaba.
-        // Ver IKW-1232, IKW-1233, IKW-1237, IKW-1240, IKW-1247, IKW-1264, IKW-1266.
-        implementation 'com.khipu:khipu-client-android:2.28.7'
+        // 2.30.0 es la primera que está en Maven Central, así que la app del comercio ya no
+        // necesita el repo de Nexus de Khipu. Fuera de la cadena de versión, sus clases son
+        // las de 2.28.7, byte a byte. khenshin-java-securemessage cambió de groupId
+        // (com.browser2app → com.khipu.khenshin) con las mismas clases. 2.29.0 no existe.
+        // Ver IKW-1232, IKW-1233, IKW-1237, IKW-1240, IKW-1247, IKW-1264, IKW-1266, IKW-1278.
+        implementation 'com.khipu:khipu-client-android:2.30.0'
         testImplementation("org.jetbrains.kotlin:kotlin-test")
         testImplementation("org.mockito:mockito-core:5.14.2")
     }
