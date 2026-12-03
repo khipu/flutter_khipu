@@ -3,17 +3,18 @@ version: 2
 # What this does NOT cover, which is most of what matters here.
 #
 # The two dependencies that move this plugin's behaviour are the native Khipu
-# clients, and Dependabot reaches neither:
+# clients, and Dependabot tracks neither:
 #
-#   - `com.khipu:khipu-client-android` lives in Khipu's private Nexus, which
-#     Dependabot cannot resolve.
+#   - `com.khipu:khipu-client-android` is on Maven Central from 2.30.0 on
+#     (earlier versions are only in Khipu's Nexus), but this file leaves
+#     Gradle out, for the reason given below.
 #   - `KhipuClientIOS` is pinned exactly on both iOS packaging paths, on purpose:
 #     the plugin release is the version gate, not the resolver. A bump has to
 #     move the podspec and Package.swift together and cut a release, which is
 #     more than a dependency PR can do.
 #
 # So a green Dependabot here does not mean the native clients are current. That
-# is checked by hand against the Nexus metadata and the KhipuClientIOS tags.
+# is checked by hand against Maven Central's metadata and the KhipuClientIOS tags.
 #
 # Gradle is left out for the same kind of reason: AGP and KGP come from the
 # Flutter template and are tied to the Flutter version the plugin supports.
