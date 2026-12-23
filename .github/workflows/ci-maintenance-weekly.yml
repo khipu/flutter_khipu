@@ -1,0 +1,36 @@
+name: ci-maintenance-weekly
+
+# GitHub only runs scheduled workflows on the default branch, so ci.yml's
+# nightly run never reaches the maintenance lines, and a `schedule` in their
+# own ci.yml would never fire. This dispatches each line's ci.yml against its
+# branch once a week instead. Whatever moves underneath them (runner images,
+# Flutter, where the native SDKs are hosted) then surfaces before the next fix
+# has to ship, not while it's trying to.
+#
+# A dispatch made with GITHUB_TOKEN does start a run: workflow_dispatch is one
+# of the two events exempt from the rule that token-triggered events don't.
+# It needs each branch's ci.yml to declare `workflow_dispatch`.
+
+on:
+  schedule:
+    - cron: '0 7 * * 1'
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      # One line failing to dispatch should not keep the other from running.
+      fail-fast: false
+      matrix:
+        branch: ['1.7.x', '1.9.x']
+    steps:
+      - name: Run ci.yml on ${{ matrix.branch }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ matrix.branch }}
+        run: gh workflow run ci.yml --repo "$GITHUB_REPOSITORY" --ref "$BRANCH"
