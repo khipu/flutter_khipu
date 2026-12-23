@@ -5,13 +5,16 @@ Flutter plugin for Khipu, this plugin enables a flutter app to use Khipu to auth
 ## Installing the plugin
 
 Three lines are live at once. Which one you want depends on your Flutter version and whether
-you're ready for the 2.0 typed API described in "Migrating from 1.x" below:
+you're ready for the typed API described in "Migrating from 1.x" below:
 
 | Line | Latest | Needs | What it is |
 |---|---|---|---|
-| `1.7.x` | 1.7.2 | Flutter 3.3.0+ | Maintained on the `1.7.x` branch, critical fixes only, pre-typed API. For anything earlier than Flutter 3.44. |
-| `1.9.x` | 1.9.0 | Flutter 3.44+ | Same pre-typed API as 1.7.x, with CI and the native client updates 1.7.2/1.9.0 shipped. No breaking changes from 1.x. |
-| `2.0.x` | 2.0.0 | Flutter 3.44+ | The typed API. Recommended for new integrations. |
+| `1.7.x` | 1.7.6 | Flutter 3.3.0+ | Maintained on the `1.7.x` branch, critical fixes only, pre-typed API. For anything earlier than Flutter 3.44. |
+| `1.9.x` | 1.9.1 | Flutter 3.44+ | Maintained on the `1.9.x` branch. Same pre-typed API and native clients as 1.7.x. No breaking changes from 1.x. |
+| `3.0.x` | 3.0.4 | Flutter 3.44+ | The typed API, on `main`. Recommended for new integrations. |
+
+There is no 2.0.x line: 2.0.0, 2.0.1 and 2.0.2 are retracted, and 3.0.0 replaced them (see
+"Migrating from 2.0.x" below).
 
 **Pin to the line you want** rather than a single `^` constraint spanning all three:
 
@@ -19,19 +22,19 @@ you're ready for the 2.0 typed API described in "Migrating from 1.x" below:
 # 1.7.x — anything earlier than Flutter 3.44
 flutter_khipu: ">=1.7.0 <1.8.0"
 
-# 1.9.x — Flutter 3.44 or later, staying on the pre-2.0 API
+# 1.9.x — Flutter 3.44 or later, staying on the 1.x API
 flutter_khipu: ">=1.8.0 <2.0.0"
 
-# 2.0.x — Flutter 3.44 or later, the typed API
-flutter_khipu: ^2.0.0
+# 3.0.x — Flutter 3.44 or later, the typed API
+flutter_khipu: ^3.0.0
 ```
 
 Before 2.0.0 existed, `flutter_khipu: ^1.7.1` doubled as "give me whatever's newest and
 compatible": on Flutter 3.44+ that meant 1.8.0, then 1.9.0, as each was published. It no longer
-does. `^1.7.1` means `>=1.7.1 <2.0.0`, and 2.0.0 falls outside that range by construction — pub
-resolves to 1.9.0 and stops there, with nothing beyond `flutter pub outdated` telling you a newer
-major exists. If your `pubspec.yaml` still says `^1.7.1` (or similar) on a project running Flutter
-3.44+, you are on the 1.9.x line whether you meant to be or not.
+does. `^1.7.1` means `>=1.7.1 <2.0.0`, and the typed API falls outside that range by construction —
+pub resolves to the newest 1.9.x and stops there, with nothing beyond `flutter pub outdated`
+telling you a newer major exists. If your `pubspec.yaml` still says `^1.7.1` (or similar) on a
+project running Flutter 3.44+, you are on the 1.9.x line whether you meant to be or not.
 
 Add this plugin to your dependencies
 
