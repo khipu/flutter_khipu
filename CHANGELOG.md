@@ -1,3 +1,14 @@
+# 1.7.6
+
+Android moves to `khipu-client-android 2.30.1`, which improves how a payment is resumed when
+Android kills your app's process during it. Recommended for every app that uses this plugin.
+
+The plugin's API does not change, and neither do the values of `result` and `failureReason`.
+Like 2.30.0, 2.30.1 comes from Maven Central and needs no other Gradle repository; unlike 2.30.0,
+it is not published in Khipu's Nexus at all.
+
+The iOS pin does not move: `KhipuClientIOS 2.17.1`.
+
 # 1.7.5
 
 Android moves to `khipu-client-android 2.30.0`, the first version of Khipu's client published on
