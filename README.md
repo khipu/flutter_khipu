@@ -9,9 +9,9 @@ Version 1.8.0 and later require **Flutter 3.44 or later** (Dart 3.12). Anything 
 receives critical fixes.
 
 You do not need to pin anything for this: pub takes each version's SDK constraint into account
-when resolving, so a `flutter_khipu: ^1.7.1` dependency resolves to 1.7.1 on an older Flutter
-and to 1.8.0 on 3.44 or later. `flutter pub upgrade` will report that a newer version exists
-but is incompatible, which is expected and not an error.
+when resolving, so a `flutter_khipu: ^1.7.1` dependency resolves to the newest 1.7.x on an older
+Flutter and to the newest 1.9.x on 3.44 or later. `flutter pub upgrade` will report that a newer
+version exists but is incompatible, which is expected and not an error.
 
 Add this plugin to your dependencies
 
@@ -55,11 +55,6 @@ same way. If you build with Xcode 27, raise your app to 15.0:
   ```
 
   With the Runner at 15.0 but without this override, a CocoaPods build still fails.
-
-One more catch on this line, and it is Flutter's, not this plugin's: with Flutter 3.41.9 and
-Xcode 27, **simulator** builds fail inside Flutter's own framework step (`Failed to copy Flutter
-framework`), even for an app with no plugins. Device builds work. Flutter 3.44.9 builds for the
-simulator with Xcode 27.
 
 The plugin ships support for both **Swift Package Manager** and **CocoaPods**, so no extra setup
 is needed either way — Flutter picks the one your project uses.
@@ -134,10 +129,10 @@ allprojects {
 }
 ```
 
-Until 1.7.4, this plugin pinned a version of Khipu's client that was only published in Khipu's own
-repository, `https://dev.khipu.com/nexus/content/repositories/khenshin`, so apps had to declare it
-too. From 1.7.5 on, this plugin no longer needs it: if you added it only for this plugin, you can
-remove it.
+Until 1.9.0 (and 1.7.4 on the 1.7.x line), this plugin pinned a version of Khipu's client that was
+only published in Khipu's own repository, `https://dev.khipu.com/nexus/content/repositories/khenshin`,
+so apps had to declare it too. From 1.9.1 on, this plugin no longer needs it: if you added it only
+for this plugin, you can remove it.
 
 #### Jetifier
 
