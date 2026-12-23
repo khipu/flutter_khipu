@@ -9,9 +9,9 @@ Version 1.8.0 and later require **Flutter 3.44 or later** (Dart 3.12). Anything 
 receives critical fixes.
 
 You do not need to pin anything for this: pub takes each version's SDK constraint into account
-when resolving, so a `flutter_khipu: ^1.7.1` dependency resolves to 1.7.1 on an older Flutter
-and to 1.8.0 on 3.44 or later. `flutter pub upgrade` will report that a newer version exists
-but is incompatible, which is expected and not an error.
+when resolving, so a `flutter_khipu: ^1.7.1` dependency resolves to the newest 1.7.x on an older
+Flutter and to the newest 1.9.x on 3.44 or later. `flutter pub upgrade` will report that a newer
+version exists but is incompatible, which is expected and not an error.
 
 Add this plugin to your dependencies
 
@@ -29,8 +29,32 @@ flutter pub get
 
 ### iOS
 
-This plugin requires **iOS 13.0 or later**. Make sure your app's deployment target is at least
-`13.0`, both in the Xcode project and in `ios/Podfile` if you have one.
+This plugin supports **iOS 13.0 or later**, but **Xcode 27 refuses to build any target below
+iOS 15.0** — and Flutter's app template sets 13.0, so an app with no plugins at all fails the
+same way. If you build with Xcode 27, raise your app to 15.0:
+
+- **The Runner target, always.** In Xcode, select the Runner target and set *Minimum
+  Deployments* to 15.0, or replace every `IPHONEOS_DEPLOYMENT_TARGET = 13.0;` with `15.0;` in
+  `ios/Runner.xcodeproj/project.pbxproj`. With Swift Package Manager, that is all it takes.
+- **With CocoaPods, every pod as well.** CocoaPods writes each pod's own deployment target into
+  its build settings, and neither the `platform` line nor Flutter's
+  `flutter_additional_ios_build_settings` raises it: Flutter skips every pod that does not depend
+  on Flutter, which leaves Khipu's native SDK and its dependencies at 12.0, and this plugin's own
+  pod stays at 13.0. Set `platform :ios, '15.0'` in `ios/Podfile` and force every pod in its
+  `post_install`:
+
+  ```ruby
+  post_install do |installer|
+    installer.pods_project.targets.each do |target|
+      flutter_additional_ios_build_settings(target)
+      target.build_configurations.each do |config|
+        config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.0'
+      end
+    end
+  end
+  ```
+
+  With the Runner at 15.0 but without this override, a CocoaPods build still fails.
 
 The plugin ships support for both **Swift Package Manager** and **CocoaPods**, so no extra setup
 is needed either way — Flutter picks the one your project uses.
@@ -92,19 +116,23 @@ Play Data Safety (or its App Store equivalent), the prompt appearing inside your
 
 #### Repository
 
-Add the Khipu repository to the `android/build.gradle` file
+There is nothing to add. Khipu's Android client, `com.khipu:khipu-client-android`, comes from
+Maven Central, and `flutter create` already declares it in `android/build.gradle.kts` (or
+`android/build.gradle` in the Groovy DSL):
 
-```groovy
+```kotlin
 allprojects {
     repositories {
         google()
         mavenCentral()
-        maven { url 'https://dev.khipu.com/nexus/content/repositories/khenshin' }
     }
 }
 ```
 
-Note that the `google()` and `mavenCentral()` repos are usually already added.
+Until 1.9.0 (and 1.7.4 on the 1.7.x line), this plugin pinned a version of Khipu's client that was
+only published in Khipu's own repository, `https://dev.khipu.com/nexus/content/repositories/khenshin`,
+so apps had to declare it too. From 1.9.1 on, this plugin no longer needs it: if you added it only
+for this plugin, you can remove it.
 
 #### Jetifier
 
