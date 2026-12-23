@@ -73,8 +73,10 @@ android {
         // necesita el repo de Nexus de Khipu. Fuera de la cadena de versión, sus clases son
         // las de 2.28.7, byte a byte. khenshin-java-securemessage cambió de groupId
         // (com.browser2app → com.khipu.khenshin) con las mismas clases. 2.29.0 no existe.
+        // 2.30.1 mejora cómo se retoma un pago cuando Android mata el proceso de la app.
+        // Desde 2.30.1 el SDK sale solo en Maven Central, ya no en el Nexus de Khipu.
         // Ver IKW-1232, IKW-1233, IKW-1237, IKW-1240, IKW-1247, IKW-1264, IKW-1266, IKW-1278.
-        implementation 'com.khipu:khipu-client-android:2.30.0'
+        implementation 'com.khipu:khipu-client-android:2.30.1'
         testImplementation("org.jetbrains.kotlin:kotlin-test")
         testImplementation("org.mockito:mockito-core:5.0.0")
     }
